@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pohon Iman EduQuest: Menumbuhkan Cabang Kebaikan</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABEL TEMA & RESET DASAR (ISLAMI MODERN: ZAMRUD, EMAS, KREM LEMBUT)
+       ========================================================================== */
+    :root {
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50:  #ecfdf5;
+
+      --gold-600:    #b45309;
+      --gold-500:    #d97706;
+      --gold-400:    #f59e0b;
+      --gold-200:    #fde68a;
+      --gold-100:    #fef3c7;
+
+      --cream-bg:    #fdfbf5;
+      --cream-card:  #ffffff;
+      --cream-soft:  #f7f3e8;
+
+      --text-dark:   #1e293b;
+      --text-muted:  #475569;
+      --danger:      #dc2626;
+      --danger-soft: #fee2e2;
+
+      --radius-lg:   20px;
+      --radius-md:   14px;
+      --radius-sm:   10px;
+      --shadow-soft: 0 10px 25px -5px rgba(6, 78, 59, 0.12), 0 4px 10px -2px rgba(6, 78, 59, 0.06);
+      --shadow-gold: 0 8px 20px -4px rgba(217, 119, 6, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: radial-gradient(circle at top left, #e6f4ea 0%, var(--cream-bg) 55%, #f5eedc 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. KONTAINER UTAMA 16:9 RESPONSIF (OPTIMAL IFP KELAS, TABLET & DESKTOP)
+       ========================================================================== */
+    .app-frame {
+      width: 100%;
+      max-width: 1280px;
+      min-height: 680px;
+      aspect-ratio: 16 / 9;
+      background: var(--cream-card);
+      border-radius: 26px;
+      border: 3px solid var(--gold-200);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      background-image:
+        radial-gradient(rgba(5, 150, 105, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(217, 119, 6, 0.04) 1px, var(--cream-bg) 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    @media (max-width: 960px) {
+      .app-frame {
+        aspect-ratio: auto;
+        min-height: 92vh;
+        border-radius: 20px;
+      }
+    }
+
+    /* ==========================================================================
+       3. TOP BAR / HUD (SKOR, PROGRES POHON, KONTROL AUDIO & RESET)
+       ========================================================================== */
+    .hud-header {
+      background: linear-gradient(135deg, var(--emerald-900) 0%, var(--emerald-700) 100%);
+      color: #fff;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--gold-400);
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-600));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .brand-title span {
+      font-size: 0.78rem;
+      color: var(--gold-200);
+      display: block;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 150px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--gold-200);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 9px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-400), #fde047);
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       4. TATA LETAK UTAMA (PANEL POHON IMAN KIRI + ARENA PERMAINAN KANAN)
+       ========================================================================== */
+    .main-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 960px) {
+      .main-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PANEL VISUAL POHON IMAN */
+    .tree-panel {
+      background: linear-gradient(180deg, #e0f2fe 0%, #ecfdf5 68%, #fef3c7 100%);
+      border: 2px solid var(--emerald-100);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.7);
+    }
+
+    .tree-stage-badge {
+      background: var(--emerald-800);
+      color: var(--gold-200);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 3px 8px rgba(6, 78, 59, 0.2);
+      z-index: 2;
+    }
+
+    .tree-svg-box {
+      width: 100%;
+      max-width: 280px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .tree-svg-box svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Animasi Pertumbuhan Elemen SVG Pohon */
+    .tree-part {
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center bottom;
+    }
+
+    .tree-hidden {
+      opacity: 0;
+      transform: scale(0.3);
+      pointer-events: none;
+    }
+
+    .tree-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.06); }
+    }
+
+    .fruit-glow {
+      animation: floatGlow 3s ease-in-out infinite;
+    }
+
+    .tree-metrics {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      border: 1px solid var(--gold-200);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .metric-bar {
+      width: 56%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* ARENA KONTEN INTERAKTIF (KANAN) */
+    .stage-arena {
+      background: var(--cream-card);
+      border: 2px solid var(--gold-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      overflow-y: auto;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. KOMPONEN UMUM (TOMBOL BESAR SENTUH, KARTU, BADGE)
+       ========================================================================== */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-600) 0%, var(--emerald-800) 100%);
+      color: #fff;
+      border: 2px solid var(--emerald-500);
+      padding: 14px 26px;
+      border-radius: var(--radius-md);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+      transition: all 0.2s ease;
+      min-height: 52px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-600) 100%);
+      color: #fff;
+      border: 2px solid var(--gold-200);
+      padding: 14px 24px;
+      border-radius: var(--radius-md);
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-gold);
+      transition: all 0.2s ease;
+      min-height: 52px;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: var(--cream-soft);
+      color: var(--emerald-900);
+      border: 2px solid var(--emerald-600);
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      min-height: 48px;
+    }
+
+    .btn-outline:hover {
+      background: var(--emerald-50);
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--gold-200);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stage-pill {
+      background: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid var(--gold-400);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       6. LAYAR BERANDA & RINGKASAN MATERI SYU'ABUL IMAN
+       ========================================================================== */
+    .hero-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12px;
+      gap: 16px;
+    }
+
+    .arabic-calligraphy {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      background: var(--emerald-50);
+      padding: 8px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--emerald-100);
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--emerald-900);
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      line-height: 1.55;
+    }
+
+    .stage-roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      margin: 6px 0;
+    }
+
+    @media (max-width: 720px) {
+      .stage-roadmap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .roadmap-card {
+      background: var(--cream-soft);
+      border: 1.5px solid var(--gold-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: left;
+    }
+
+    .roadmap-card h4 {
+      color: var(--emerald-800);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .roadmap-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Kartu Eksplorasi Materi */
+    .materi-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--emerald-100);
+      background: var(--cream-soft);
+      color: var(--emerald-900);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-700);
+      color: #fff;
+      border-color: var(--emerald-700);
+    }
+
+    .materi-content-card {
+      background: var(--emerald-50);
+      border: 2px solid var(--emerald-100);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       7. STAGE 1: TANAM & SIRAM CABANG (DRAG & DROP / TAP KLASIFIKASI)
+       ========================================================================== */
+    .s1-instruction {
+      background: var(--gold-100);
+      border-left: 4px solid var(--gold-500);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .s1-card-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 112px;
+      padding: 12px;
+      background: var(--cream-soft);
+      border-radius: var(--radius-md);
+      border: 2px dashed #cbd5e1;
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .amalan-chip {
+      background: #fff;
+      border: 2px solid var(--emerald-600);
+      color: var(--emerald-900);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: grab;
+      box-shadow: 0 4px 10px rgba(6, 78, 59, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .amalan-chip:hover {
+      transform: translateY(-2px);
+      background: var(--emerald-50);
+    }
+
+    .amalan-chip.selected {
+      background: var(--gold-400);
+      color: #fff;
+      border-color: var(--gold-600);
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.3);
+    }
+
+    .s1-baskets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+
+    @media (max-width: 760px) {
+      .s1-baskets {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .basket-zone {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 2.5px dashed;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      min-height: 175px;
+    }
+
+    .basket-zone.qalbu {
+      background: #fef2f2;
+      border-color: #f87171;
+    }
+    .basket-zone.lisan {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+    .basket-zone.arkan {
+      background: #ecfdf5;
+      border-color: #34d399;
+    }
+
+    .basket-zone.drag-over {
+      transform: scale(1.03);
+      border-style: solid;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .basket-header {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .basket-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .basket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .sorted-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      color: var(--emerald-900);
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    /* ==========================================================================
+       8. STAGE 2: LABIRIN CAHAYA AMAL (MAZE + KARTU AKSI NYATA)
+       ========================================================================== */
+    .maze-layout {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 16px;
+      align-items: center;
+      flex: 1;
+    }
+
+    @media (max-width: 780px) {
+      .maze-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .maze-grid-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--emerald-900);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 3px solid var(--gold-400);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .maze-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 3px;
+      width: 100%;
+      max-width: 410px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .maze-cell {
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .cell-wall {
+      background: linear-gradient(135deg, #065f46, #022c22);
+      border: 1px solid #047857;
+    }
+
+    .cell-path {
+      background: #ecfdf5;
+    }
+
+    .cell-goal {
+      background: var(--gold-200);
+      border: 2px solid var(--gold-500);
+    }
+
+    .player-orb {
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde047, #d97706);
+      box-shadow: 0 0 12px #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.95rem;
+      z-index: 5;
+      transition: transform 0.15s ease;
+    }
+
+    .dpad-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--cream-soft);
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--gold-200);
+    }
+
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 62px);
+      grid-template-rows: repeat(3, 62px);
+      gap: 6px;
+    }
+
+    .dpad-btn {
+      background: linear-gradient(180deg, #ffffff, #e2e8f0);
+      border: 2px solid var(--emerald-700);
+      border-radius: 14px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--emerald-900);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 var(--emerald-800);
+      transition: all 0.1s;
+    }
+
+    .dpad-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--emerald-800);
+      background: var(--emerald-100);
+    }
+
+    /* ==========================================================================
+       9. STAGE 3: SIMULASI MERAWAT POHON IMAN (STUDI KASUS DILEMA REMAJA)
+       ========================================================================== */
+    .scenario-box {
+      background: linear-gradient(135deg, var(--emerald-50), #fffbeb);
+      border: 2px solid var(--gold-400);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .scenario-tag {
+      display: inline-block;
+      background: var(--emerald-800);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .scenario-story {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+
+    .action-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .action-choice-btn {
+      background: #fff;
+      border: 2px solid var(--emerald-600);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .action-choice-btn:hover {
+      background: var(--emerald-50);
+      transform: translateX(4px);
+      border-color: var(--gold-500);
+    }
+
+    .choice-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    /* ==========================================================================
+       10. MODAL & OVERLAY UMPAN BALIK (TANPA ALERT() SAMA SEKALI)
+       ========================================================================== */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .modal-card {
+      background: #fff;
+      border: 3px solid var(--gold-400);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--emerald-900);
+    }
+
+    .modal-body {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .toast-banner {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      background: var(--emerald-900);
+      color: #fff;
+      border: 2px solid var(--gold-400);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 40;
+      max-width: 420px;
+      display: none;
+    }
+
+    .toast-banner.show {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- KONTAINER UTAMA APLIKASI 16:9 -->
+  <div class="app-frame" id="appFrame">
+
+    <!-- HEADER / HUD NAVIGASI & PROGRES -->
+    <header class="hud-header">
+      <div class="brand-badge">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9" />
+            <path d="M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6z" />
+            <path d="M12 13c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+            <path d="M12 8c-2.5 0-4.5-2-4.5-4.5C10 3.5 12 5.5 12 8z" />
+            <path d="M12 8c2.5 0 4.5-2 4.5-4.5C14 3.5 12 5.5 12 8z" />
+          </svg>
+        </div>
+        <div class="brand-title">
+          <h1>Pohon Iman EduQuest</h1>
+          <span>PAI Kelas X • Materi Syu'abul Iman (77 Cabang Iman)</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="Total Skor Cahaya Amal">
+          <span>✨ Skor:</span>
+          <span id="liveScore">0</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Pertumbuhan Pohon</span>
+            <span id="treePercentText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="treeProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button class="icon-btn" id="btnToggleAudio" onclick="toggleAudio()" title="Hidupkan/Matikan Efek Suara">
+          <span id="audioIcon">🔊</span> <span id="audioLabel">Suara Aktif</span>
+        </button>
+        <button class="icon-btn" id="btnPauseReset" onclick="openPauseModal()" title="Jeda atau Ulangi Permainan">
+          ⏸️ Jeda / Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- AREA KERJA UTAMA: POHON IMAN (KIRI) + ARENA GAME (KANAN) -->
+    <main class="main-workspace">
+
+      <!-- PANEL KIRI: VISUALISASI INTERAKTIF POHON IMAN -->
+      <aside class="tree-panel">
+        <div class="tree-stage-badge" id="treePhaseLabel">Fase 1: Benih & Akar Iman</div>
+
+        <div class="tree-svg-box">
+          <!-- ILUSTRASI SVG POHON IMAN BERTUMBUH DINAMIS -->
+          <svg id="pohonImanSVG" viewBox="0 0 300 320" aria-label="Ilustrasi Pohon Iman">
+            <defs>
+              <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fde047" stop-opacity="0.8" />
+                <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#78350f" />
+                <stop offset="50%" stop-color="#92400e" />
+                <stop offset="100%" stop-color="#451a03" />
+              </linearGradient>
+              <radialGradient id="canopyGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#34d399" />
+                <stop offset="60%" stop-color="#059669" />
+                <stop offset="100%" stop-color="#064e3b" />
+              </radialGradient>
+              <radialGradient id="fruitGold" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </radialGradient>
+            </defs>
+
+            <!-- Cahaya Latar Belakang (Tumbuh di fase akhir) -->
+            <circle id="svgAura" cx="150" cy="120" r="115" fill="url(#sunGlow)" class="tree-part tree-hidden" />
+
+            <!-- Tanah & Bukit Subur -->
+            <ellipse cx="150" cy="285" rx="130" ry="24" fill="#d97706" opacity="0.25" />
+            <path d="M25,285 Q150,262 275,285 L275,305 L25,305 Z" fill="#065f46" />
+
+            <!-- 1. AKAR IMAN (QALBU) -->
+            <g id="svgRoots" class="tree-part tree-visible">
+              <path d="M150,275 Q132,290 105,296" stroke="#78350f" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M150,275 Q168,290 195,296" stroke="#78350f" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M150,275 L150,300" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round" />
+              <!-- Tunas Awal -->
+              <path d="M150,276 L150,245" stroke="#15803d" stroke-width="6" stroke-linecap="round" />
+              <path d="M150,255 C135,248 132,236 146,240" fill="#22c55e" />
+              <path d="M150,250 C165,243 168,231 154,235" fill="#16a34a" />
+            </g>
+
+            <!-- 2. BATANG UTAMA (LISAN) -->
+            <g id="svgTrunk" class="tree-part tree-hidden">
+              <path d="M138,278 Q143,210 144,155 L156,155 Q157,210 162,278 Z" fill="url(#trunkGrad)" />
+              <path d="M148,185 Q115,160 95,140" stroke="#78350f" stroke-width="8" fill="none" stroke-linecap="round" />
+              <path d="M152,175 Q185,150 205,132" stroke="#78350f" stroke-width="8" fill="none" stroke-linecap="round" />
+              <path d="M150,160 L150,115" stroke="#78350f" stroke-width="7" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- 3. RANTING & KANOPI DAUN RIMBUN (ARKAN / AMAL) -->
+            <g id="svgCanopy" class="tree-part tree-hidden">
+              <circle cx="95" cy="132" r="42" fill="url(#canopyGrad)" />
+              <circle cx="205" cy="128" r="42" fill="url(#canopyGrad)" />
+              <circle cx="150" cy="95" r="52" fill="url(#canopyGrad)" />
+              <circle cx="115" cy="105" r="36" fill="#10b981" opacity="0.85" />
+              <circle cx="185" cy="105" r="36" fill="#10b981" opacity="0.85" />
+            </g>
+
+            <!-- 4. BUNGA KEBAIKAN -->
+            <g id="svgFlowers" class="tree-part tree-hidden">
+              <circle cx="85" cy="120" r="6" fill="#fff" />
+              <circle cx="85" cy="120" r="2.5" fill="#f59e0b" />
+              <circle cx="215" cy="118" r="6" fill="#fff" />
+              <circle cx="215" cy="118" r="2.5" fill="#f59e0b" />
+              <circle cx="150" cy="65" r="7" fill="#fff" />
+              <circle cx="150" cy="65" r="3" fill="#f59e0b" />
+              <circle cx="122" cy="92" r="5.5" fill="#fff" />
+              <circle cx="182" cy="90" r="5.5" fill="#fff" />
+            </g>
+
+            <!-- 5. BUAH CAHAYA SYU'ABUL IMAN -->
+            <g id="svgFruits" class="tree-part tree-hidden">
+              <circle cx="102" cy="142" r="8.5" fill="url(#fruitGold)" class="fruit-glow" />
+              <circle cx="198" cy="138" r="8.5" fill="url(#fruitGold)" class="fruit-glow" />
+              <circle cx="150" cy="105" r="9.5" fill="url(#fruitGold)" class="fruit-glow" />
+              <circle cx="125" cy="122" r="7.5" fill="url(#fruitGold)" class="fruit-glow" />
+              <circle cx="176" cy="120" r="7.5" fill="url(#fruitGold)" class="fruit-glow" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- INDIKATOR 3 DIMENSI SYU'ABUL IMAN -->
+        <div class="tree-metrics">
+          <div class="metric-row">
+            <span style="color:#b91c1c;">❤️ Akar (Hati/Qalbu)</span>
+            <div class="metric-bar"><div id="barQalbu" class="metric-fill" style="width:20%; background:#ef4444;"></div></div>
+          </div>
+          <div class="metric-row">
+            <span style="color:#1d4ed8;">🗣️ Batang (Lisan)</span>
+            <div class="metric-bar"><div id="barLisan" class="metric-fill" style="width:20%; background:#3b82f6;"></div></div>
+          </div>
+          <div class="metric-row">
+            <span style="color:#047857;">🤝 Ranting (Amal/Arkan)</span>
+            <div class="metric-bar"><div id="barArkan" class="metric-fill" style="width:20%; background:#10b981;"></div></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PANEL KANAN: ARENA PERMAINAN MULTI-STAGE -->
+      <section class="stage-arena">
+
+        <!-- ================================================================
+             SCREEN 0: BERANDA / MENU UTAMA
+             ================================================================ -->
+        <div id="screen-home" class="screen active">
+          <div class="hero-box">
+            <div class="arabic-calligraphy" lang="ar">الْإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً</div>
+            <h2 class="hero-title">Menumbuhkan 77 Cabang Kebaikan</h2>
+            <p class="hero-subtitle">
+              Selamat datang di petualangan interaktif <strong>Syu'abul Iman</strong>! Rawat benih keimananmu menjadi pohon yang rindang dan berbuah cahaya melalui 3 tantangan kinestetik dan studi kasus remaja.
+            </p>
+
+            <div class="stage-roadmap">
+              <div class="roadmap-card">
+                <h4>🌱 Stage 1: Tanam & Siram</h4>
+                <p>Kelompokkan 12 amalan cabang iman ke ranah <strong>Hati, Lisan, dan Perbuatan</strong>.</p>
+              </div>
+              <div class="roadmap-card">
+                <h4>🧭 Stage 2: Labirin Cahaya</h4>
+                <p>Telusuri labirin, hindari kabut sifat tercela, dan kumpulkan 5 Permata Iman.</p>
+              </div>
+              <div class="roadmap-card">
+                <h4>🌳 Stage 3: Merawat Pohon</h4>
+                <p>Ambil keputusan bijak pada 4 dilema nyata pelajar SMA masa kini.</p>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+              <button class="btn-primary" onclick="startGame()">
+                🚀 Mulai Petualangan
+              </button>
+              <button class="btn-gold" onclick="showScreen('screen-materi')">
+                📖 Ringkasan Materi Syu'abul Iman
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SCREEN MATERI: KARTU EKSPLORASI INTERAKTIF
+             ================================================================ -->
+        <div id="screen-materi" class="screen">
+          <div class="stage-header">
+            <div>
+              <span class="stage-pill">Modul Eksplorasi</span>
+              <h2 style="font-size:1.35rem; color:var(--emerald-900); margin-top:4px;">Memahami Syu'abul Iman</h2>
+            </div>
+            <button class="btn-outline" onclick="showScreen('screen-home')">⬅️ Kembali ke Beranda</button>
+          </div>
+
+          <div class="materi-tabs">
+            <button class="tab-btn active" onclick="selectMateriTab(0, this)">1. Dalil & Pengertian</button>
+            <button class="tab-btn" onclick="selectMateriTab(1, this)">2. Dimensi Hati (Qalbu)</button>
+            <button class="tab-btn" onclick="selectMateriTab(2, this)">3. Dimensi Lisan</button>
+            <button class="tab-btn" onclick="selectMateriTab(3, this)">4. Dimensi Perbuatan (Arkan)</button>
+          </div>
+
+          <div class="materi-content-card" id="materiContent">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+
+          <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+            <button class="btn-primary" onclick="startGame()">Siap Bermain! Mulai Stage 1 ➡️</button>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SCREEN STAGE 1: TANAM & SIRAM CABANG (DRAG & DROP / TAP KLASIFIKASI)
+             ================================================================ -->
+        <div id="screen-stage1" class="screen">
+          <div class="stage-header">
+            <div>
+              <span class="stage-pill">Stage 1 dari 3 • Klasifikasi Cabang</span>
+              <h2 style="font-size:1.3rem; color:var(--emerald-900); margin-top:3px;">Tanam & Siram Cabang Iman</h2>
+            </div>
+            <div style="font-weight:800; color:var(--emerald-800); font-size:0.95rem;">
+              Tersiram: <span id="s1Counter">0</span> / 12 Cabang
+            </div>
+          </div>
+
+          <div class="s1-instruction">
+            💡 <strong>Cara Bermain:</strong> Seret (Drag & Drop) kartu amalan ke ranah yang tepat, <strong>ATAU ketuk kartu</strong> lalu ketuk kotak ranah tujuannya!
+          </div>
+
+          <!-- Kolam Kartu Amalan -->
+          <div class="s1-card-pool" id="s1CardPool"></div>
+
+          <!-- 3 Ranah Syu'abul Iman -->
+          <div class="s1-baskets">
+            <div class="basket-zone qalbu" data-domain="qalbu"
+                 ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'qalbu')"
+                 onclick="handleBasketClick('qalbu')">
+              <div class="basket-header" style="color:#b91c1c;">❤️ 1. Niat & Hati (Qalbu)</div>
+              <div class="basket-sub">Ma'rifatun bil Qalbi (30 Cabang)</div>
+              <div class="basket-items" id="basket-qalbu"></div>
+            </div>
+
+            <div class="basket-zone lisan" data-domain="lisan"
+                 ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'lisan')"
+                 onclick="handleBasketClick('lisan')">
+              <div class="basket-header" style="color:#1d4ed8;">🗣️ 2. Ucapan (Lisan)</div>
+              <div class="basket-sub">Iqrarun bil Lisan (7 Cabang)</div>
+              <div class="basket-items" id="basket-lisan"></div>
+            </div>
+
+            <div class="basket-zone arkan" data-domain="arkan"
+                 ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'arkan')"
+                 onclick="handleBasketClick('arkan')">
+              <div class="basket-header" style="color:#047857;">🤝 3. Perbuatan (Arkan)</div>
+              <div class="basket-sub">Amalun bil Arkan (40 Cabang)</div>
+              <div class="basket-items" id="basket-arkan"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SCREEN STAGE 2: LABIRIN CAHAYA AMAL
+             ================================================================ -->
+        <div id="screen-stage2" class="screen">
+          <div class="stage-header">
+            <div>
+              <span class="stage-pill">Stage 2 dari 3 • Eksplorasi Labirin</span>
+              <h2 style="font-size:1.3rem; color:var(--emerald-900); margin-top:3px;">Labirin Cahaya Amal</h2>
+            </div>
+            <div style="font-weight:800; color:var(--gold-600); font-size:0.95rem;">
+              💎 Permata Terkumpul: <span id="s2GemsCount">0</span> / 5
+            </div>
+          </div>
+
+          <div class="maze-layout">
+            <div class="maze-grid-wrapper">
+              <div class="maze-grid" id="mazeGrid"></div>
+            </div>
+
+            <div class="dpad-panel">
+              <p style="font-size:0.84rem; text-align:center; color:var(--text-dark); font-weight:700;">
+                Kumpulkan 5 💎 Permata Iman & hindari kabut 🌫️ sifat tercela, lalu menuju gerbang 🕌!
+              </p>
+
+              <!-- D-PAD VIRTUAL LAYAR SENTUH -->
+              <div class="dpad-grid" aria-label="Kontrol Arah Labirin">
+                <div></div>
+                <button class="dpad-btn" onclick="movePlayer(0, -1)" aria-label="Atas">⬆️</button>
+                <div></div>
+                <button class="dpad-btn" onclick="movePlayer(-1, 0)" aria-label="Kiri">⬅️</button>
+                <div style="display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;color:var(--emerald-700);">GERAK</div>
+                <button class="dpad-btn" onclick="movePlayer(1, 0)" aria-label="Kanan">➡️</button>
+                <div></div>
+                <button class="dpad-btn" onclick="movePlayer(0, 1)" aria-label="Bawah">⬇️</button>
+                <div></div>
+              </div>
+
+              <span style="font-size:0.75rem; color:var(--text-muted); text-align:center;">
+                Bisa juga memakai tombol panah keyboard / WASD
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SCREEN STAGE 3: SIMULASI MERAWAT POHON IMAN (STUDI KASUS)
+             ================================================================ -->
+        <div id="screen-stage3" class="screen">
+          <div class="stage-header">
+            <div>
+              <span class="stage-pill">Stage 3 dari 3 • Simulasi Karakter</span>
+              <h2 style="font-size:1.3rem; color:var(--emerald-900); margin-top:3px;">Merawat Pohon Iman di Kehidupan Nyata</h2>
+            </div>
+            <div style="font-weight:800; color:var(--emerald-800); font-size:0.95rem;">
+              Skenario <span id="s3StepText">1</span> / 4
+            </div>
+          </div>
+
+          <div class="scenario-box">
+            <span class="scenario-tag" id="s3CategoryTag">Ujian Kejujuran Akademik</span>
+            <p class="scenario-story" id="s3StoryText"></p>
+          </div>
+
+          <div class="action-cards" id="s3ChoicesContainer"></div>
+        </div>
+
+        <!-- ================================================================
+             SCREEN VICTORY: LAYAR KEMENANGAN & REFLEKSI
+             ================================================================ -->
+        <div id="screen-victory" class="screen">
+          <div class="hero-box">
+            <div class="stage-pill" style="font-size:0.9rem; padding:6px 16px;">🎉 Misi Syu'abul Iman Selesai!</div>
+            <h2 class="hero-title" id="victoryTitle">Penjaga Cahaya Iman Sejati</h2>
+            <p class="hero-subtitle" id="victorySummary"></p>
+
+            <div class="stage-roadmap" style="margin-top:8px;">
+              <div class="roadmap-card" style="text-align:center;">
+                <h4>✨ Total Skor Akhir</h4>
+                <p style="font-size:1.6rem; font-weight:900; color:var(--gold-600);" id="finalScoreDisplay">0</p>
+              </div>
+              <div class="roadmap-card" style="text-align:center;">
+                <h4>🌳 Status Pohon Iman</h4>
+                <p style="font-size:1.1rem; font-weight:800; color:var(--emerald-700);">Mekar & Berbuah Cahaya (100%)</p>
+              </div>
+              <div class="roadmap-card" style="text-align:center;">
+                <h4>🏅 Predikat Karakter</h4>
+                <p style="font-size:1.05rem; font-weight:800; color:var(--emerald-900);" id="finalBadgeText">Insan Kamil</p>
+              </div>
+            </div>
+
+            <div style="background:var(--emerald-50); border:1.5px solid var(--emerald-200); padding:14px; border-radius:14px; max-width:660px; font-size:0.9rem; color:var(--emerald-900);">
+              <strong>Refleksi Pembelajaran:</strong> Iman bukan sekadar ucapan di lisan, melainkan keyakinan kokoh di hati yang berbuah tutur kata santun dan amal nyata yang bermanfaat bagi sesama.
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+              <button class="btn-primary" onclick="resetFullGame()">🔄 Main Lagi dari Awal</button>
+              <button class="btn-outline" onclick="showScreen('screen-materi')">📖 Ulas Kembali Materi</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- TOAST NOTIFIKASI EDUKATIF RINGKAS -->
+    <div id="toastBanner" class="toast-banner"></div>
+
+    <!-- MODAL INTERAKTIF (UNTUK DILEMA STAGE 2, REFLEKSI STAGE 3, DAN JEDA/RESET) -->
+    <div id="modalBackdrop" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-icon" id="modalIcon">💎</div>
+        <h3 class="modal-title" id="modalTitle">Judul Modal</h3>
+        <div class="modal-body" id="modalBody">Isi pesan modal</div>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. WEB AUDIO API SYNTHESIZER (100% OFFLINE TANPA FILE AUDIO EKSTERNAL)
+       ========================================================================== */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+
+      playTone(freq, type, duration, delay = 0, vol = 0.16) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+        gain.gain.setValueAtTime(0.001, this.ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, this.ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(this.ctx.currentTime + delay);
+        osc.stop(this.ctx.currentTime + delay + duration + 0.02);
+      },
+
+      click() {
+        this.playTone(520, 'sine', 0.09, 0, 0.12);
+      },
+
+      success() {
+        this.playTone(523.25, 'triangle', 0.18, 0, 0.18);    // C5
+        this.playTone(659.25, 'triangle', 0.18, 0.1, 0.18);  // E5
+        this.playTone(783.99, 'triangle', 0.28, 0.2, 0.2);   // G5
+      },
+
+      error() {
+        this.playTone(220, 'sawtooth', 0.22, 0, 0.12);
+        this.playTone(185, 'sawtooth', 0.26, 0.12, 0.12);
+      },
+
+      gem() {
+        this.playTone(880, 'sine', 0.15, 0, 0.16);
+        this.playTone(1174.66, 'sine', 0.3, 0.09, 0.18);
+      },
+
+      victory() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 'triangle', 0.35, idx * 0.13, 0.2);
+        });
+      }
+    };
+
+    function toggleAudio() {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('audioIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      document.getElementById('audioLabel').textContent = SoundFX.enabled ? 'Suara Aktif' : 'Suara Mati';
+      if (SoundFX.enabled) SoundFX.click();
+    }
+
+    /* ==========================================================================
+       2. STATE GLOBAL PERMAINAN & VISUAL POHON IMAN
+       ========================================================================== */
+    const GameState = {
+      score: 0,
+      progress: 0, // 0 - 100
+      qalbuHealth: 25,
+      lisanHealth: 25,
+      arkanHealth: 25,
+      currentStage: 'screen-home'
+    };
+
+    function addScore(points) {
+      GameState.score = Math.max(0, GameState.score + points);
+      document.getElementById('liveScore').textContent = GameState.score;
+    }
+
+    function updateTreeGrowth(newProgress, qDelta = 0, lDelta = 0, aDelta = 0) {
+      GameState.progress = Math.min(100, Math.max(0, newProgress));
+      GameState.qalbuHealth = Math.min(100, Math.max(15, GameState.qalbuHealth + qDelta));
+      GameState.lisanHealth = Math.min(100, Math.max(15, GameState.lisanHealth + lDelta));
+      GameState.arkanHealth = Math.min(100, Math.max(15, GameState.arkanHealth + aDelta));
+
+      // Update Progress Bar & Text
+      document.getElementById('treePercentText').textContent = Math.round(GameState.progress) + '%';
+      document.getElementById('treeProgressFill').style.width = GameState.progress + '%';
+
+      // Update 3 Indikator Dimensi
+      document.getElementById('barQalbu').style.width = GameState.qalbuHealth + '%';
+      document.getElementById('barLisan').style.width = GameState.lisanHealth + '%';
+      document.getElementById('barArkan').style.width = GameState.arkanHealth + '%';
+
+      // Tampilkan Bagian Pohon Berdasarkan Progres
+      const trunk = document.getElementById('svgTrunk');
+      const canopy = document.getElementById('svgCanopy');
+      const flowers = document.getElementById('svgFlowers');
+      const fruits = document.getElementById('svgFruits');
+      const aura = document.getElementById('svgAura');
+      const label = document.getElementById('treePhaseLabel');
+
+      toggleSvgEl(trunk, GameState.progress >= 20);
+      toggleSvgEl(canopy, GameState.progress >= 45);
+      toggleSvgEl(flowers, GameState.progress >= 70);
+      toggleSvgEl(fruits, GameState.progress >= 90);
+      toggleSvgEl(aura, GameState.progress >= 95);
+
+      if (GameState.progress < 20) {
+        label.textContent = 'Fase 1: Benih & Akar Iman';
+      } else if (GameState.progress < 45) {
+        label.textContent = 'Fase 2: Batang Kejujuran Tumbuh';
+      } else if (GameState.progress < 70) {
+        label.textContent = 'Fase 3: Ranting & Daun Rimbun';
+      } else if (GameState.progress < 95) {
+        label.textContent = 'Fase 4: Bunga Kebaikan Mekar';
+      } else {
+        label.textContent = 'Fase 5: Pohon Iman Berbuah Cahaya';
+      }
+    }
+
+    function toggleSvgEl(el, show) {
+      if (show) {
+        el.classList.remove('tree-hidden');
+        el.classList.add('tree-visible');
+      } else {
+        el.classList.add('tree-hidden');
+        el.classList.remove('tree-visible');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.style.background = isError ? '#991b1b' : '#064e3b';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    function showScreen(screenId) {
+      SoundFX.click();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      GameState.currentStage = screenId;
+    }
+
+    /* ==========================================================================
+       3. DATA & LOGIKA RINGKASAN MATERI SYU'ABUL IMAN
+       ========================================================================== */
+    const MateriData = [
+      {
+        title: 'Dalil & Hakikat 77 Cabang Iman',
+        arabic: 'الْإِيمَانُ بِضْعٌ وَسَبْعُونَ شُعْبَةً، فَأَفْضَلُهَا قَوْلُ لَا إِلَهَ إِلَّا اللَّهُ، وَأَدْنَاهَا إِمَاطَةُ الْأَذَى عَنِ الطَّرِيقِ، وَالْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ',
+        text: 'Rasulullah SAW bersabda (HR. Muslim): "Iman itu memiliki tujuh puluh tujuh cabang. Yang paling utama adalah ucapan Laa ilaaha illallah, dan yang paling rendah adalah menyingkirkan gangguan dari jalan. Dan rasa malu adalah salah satu cabang dari iman." Imam Al-Baihaqi dalam kitab Syu\'abul Iman merangkum ke-77 cabang tersebut ke dalam 3 dimensi utama: Hati, Lisan, dan Perbuatan.'
+      },
+      {
+        title: '1. Ma\'rifatun bil Qalbi (Dimensi Niat & Hati — 30 Cabang)',
+        arabic: 'مَعْرِفَةٌ بِالْقَلْبِ',
+        text: 'Dimensi hati adalah fondasi atau akar dari Pohon Iman. Contohnya: beriman kepada Allah, Malaikat, Kitab, Rasul, Hari Akhir, Qada & Qadar, ikhlas dalam beramal, tawakal, sabar menghadapi ujian, cinta kepada Rasulullah SAW, serta memiliki rasa malu (al-haya\') untuk berbuat maksiat.'
+      },
+      {
+        title: '2. Iqrarun bil Lisan (Dimensi Ucapan — 7 Cabang)',
+        arabic: 'إِقْرَارٌ بِاللِّسَانِ',
+        text: 'Dimensi lisan ibarat batang kokoh yang menyalurkan keyakinan hati menjadi perkataan baik. Contohnya: mengucapkan kalimat thayyibah, membaca Al-Qur\'an, berdoa dan berzikir, menjawab salam, berkata jujur, serta menjaga lisan dari ghibah, fitnah, dan ujaran kebencian.'
+      },
+      {
+        title: '3. Amalun bil Arkan (Dimensi Perbuatan — 40 Cabang)',
+        arabic: 'عَمَلٌ بِالْأَرْكَانِ',
+        text: 'Dimensi perbuatan adalah ranting, daun, dan buah yang manfaatnya dirasakan langsung oleh diri sendiri dan masyarakat. Contohnya: mendirikan shalat berjamaah, berbakti kepada orang tua, menjaga amanah, menolong sesama, menyingkirkan duri/gangguan di jalan, dan menjaga kebersihan lingkungan.'
+      }
+    ];
+
+    function selectMateriTab(idx, btnEl) {
+      SoundFX.click();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const item = MateriData[idx];
+      document.getElementById('materiContent').innerHTML = `
+        <div>
+          <h3 style="color:var(--emerald-900); font-size:1.15rem; margin-bottom:10px;">${item.title}</h3>
+          <div style="background:#fff; padding:12px; border-radius:12px; border:1px solid var(--gold-200); font-size:1.15rem; color:var(--emerald-800); text-align:right; line-height:1.8; margin-bottom:12px;" lang="ar">
+            ${item.arabic}
+          </div>
+          <p style="font-size:0.96rem; color:var(--text-dark); line-height:1.6;">${item.text}</p>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. STAGE 1: TANAM & SIRAM CABANG (KLASIFIKASI 12 AMALAN)
+       ========================================================================== */
+    const Stage1Items = [
+      { id: 's1_1', label: 'Ikhlas Beramal', domain: 'qalbu', icon: '💎', info: 'Ikhlas adalah kemurnian niat di dalam hati semata-mata karena Allah.' },
+      { id: 's1_2', label: 'Tawakal kepada Allah', domain: 'qalbu', icon: '🤲', info: 'Tawakal merupakan ketenangan hati berserah diri setelah berikhtiar.' },
+      { id: 's1_3', label: 'Rasa Malu (Al-Haya\')', domain: 'qalbu', icon: '🌸', info: 'Rasa malu berbuat dosa bersumber dari kesadaran hati (Qalbu).' },
+      { id: 's1_4', label: 'Sabar Menghadapi Ujian', domain: 'qalbu', icon: '🛡️', info: 'Kesabaran adalah keteguhan hati menahan keluh kesah.' },
+      { id: 's1_5', label: 'Membaca Al-Qur\'an', domain: 'lisan', icon: '📖', info: 'Tilawah Al-Qur\'an merupakan amalan utama cabang iman ranah Lisan.' },
+      { id: 's1_6', label: 'Mengucap & Menjawab Salam', domain: 'lisan', icon: '👋', info: 'Menebar salam adalah syiar kedamaian melalui ucapan lisan.' },
+      { id: 's1_7', label: 'Berkata Jujur', domain: 'lisan', icon: '✨', info: 'Kejujuran dalam bertutur kata menjaga batang pohon iman tetap lurus.' },
+      { id: 's1_8', label: 'Menjauhi Ghibah & Fitnah', domain: 'lisan', icon: '🤐', info: 'Menjaga lisan dari membicarakan aib orang lain melindungi pahala amal.' },
+      { id: 's1_9', label: 'Menyingkirkan Duri di Jalan', domain: 'arkan', icon: '🧹', info: 'Tindakan nyata menyingkirkan gangguan di jalan adalah bukti iman anggota badan.' },
+      { id: 's1_10', label: 'Menjaga Amanah', domain: 'arkan', icon: '🔑', info: 'Menunaikan tanggung jawab dan titipan adalah wujud nyata Amalun bil Arkan.' },
+      { id: 's1_11', label: 'Berbakti kepada Orang Tua', domain: 'arkan', icon: '🏡', info: 'Birrul walidain diwujudkan melalui bakti dan pelayanan nyata.' },
+      { id: 's1_12', label: 'Shalat Berjamaah', domain: 'arkan', icon: '🕌', info: 'Gerakan dan pelaksanaan shalat adalah tiang utama cabang iman perbuatan.' }
+    ];
+
+    let s1SelectedId = null;
+    let s1SolvedCount = 0;
+
+    function initStage1() {
+      s1SelectedId = null;
+      s1SolvedCount = 0;
+      document.getElementById('s1Counter').textContent = '0';
+      document.getElementById('basket-qalbu').innerHTML = '';
+      document.getElementById('basket-lisan').innerHTML = '';
+      document.getElementById('basket-arkan').innerHTML = '';
+
+      const pool = document.getElementById('s1CardPool');
+      pool.innerHTML = '';
+
+      // Acak urutan kartu
+      const shuffled = [...Stage1Items].sort(() => Math.random() - 0.5);
+      shuffled.forEach(item => {
+        const chip = document.createElement('div');
+        chip.className = 'amalan-chip';
+        chip.id = item.id;
+        chip.draggable = true;
+        chip.innerHTML = `<span>${item.icon}</span><span>${item.label}</span>`;
+
+        // Drag events
+        chip.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', item.id);
+          selectChip(item.id);
+        });
+
+        // Tap/Click to select
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectChip(item.id);
+        });
+
+        pool.appendChild(chip);
+      });
+    }
+
+    function selectChip(id) {
+      SoundFX.click();
+      document.querySelectorAll('.amalan-chip').forEach(c => c.classList.remove('selected'));
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('selected');
+        s1SelectedId = id;
+      }
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleDrop(e, targetDomain) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('text/plain') || s1SelectedId;
+      if (id) evaluateStage1Placement(id, targetDomain);
+    }
+
+    function handleBasketClick(targetDomain) {
+      if (!s1SelectedId) {
+        showToast('Ketuk salah satu kartu amalan di atas terlebih dahulu!', true);
+        return;
+      }
+      evaluateStage1Placement(s1SelectedId, targetDomain);
+    }
+
+    function evaluateStage1Placement(itemId, targetDomain) {
+      const item = Stage1Items.find(i => i.id === itemId);
+      const chipEl = document.getElementById(itemId);
+      if (!item || !chipEl) return;
+
+      if (item.domain === targetDomain) {
+        SoundFX.success();
+        chipEl.remove();
+        s1SelectedId = null;
+        s1SolvedCount++;
+        document.getElementById('s1Counter').textContent = s1SolvedCount;
+
+        const badge = document.createElement('span');
+        badge.className = 'sorted-badge';
+        badge.textContent = `${item.icon} ${item.label}`;
+        document.getElementById(`basket-${targetDomain}`).appendChild(badge);
+
+        addScore(25);
+        const qD = targetDomain === 'qalbu' ? 14 : 0;
+        const lD = targetDomain === 'lisan' ? 14 : 0;
+        const aD = targetDomain === 'arkan' ? 14 : 0;
+        updateTreeGrowth((s1SolvedCount / 12) * 38, qD, lD, aD);
+        showToast(`Benar! ${item.info}`);
+
+        if (s1SolvedCount === Stage1Items.length) {
+          setTimeout(() => {
+            openModal({
+              icon: '🌱',
+              title: 'Stage 1 Selesai: Akar & Batang Kokoh!',
+              body: 'MasyaAllah! Kamu berhasil mengelompokkan seluruh 12 cabang iman ke ranah Hati, Lisan, dan Perbuatan. Kini Pohon Imanmu telah berbatang kuat dan siap memasuki Stage 2: Labirin Cahaya Amal!',
+              actions: [
+                {
+                  label: '🧭 Lanjut ke Stage 2: Labirin Cahaya Amal',
+                  className: 'btn-primary',
+                  onClick: () => {
+                    closeModal();
+                    initStage2();
+                    showScreen('screen-stage2');
+                  }
+                }
+              ]
+            });
+          }, 500);
+        }
+      } else {
+        SoundFX.error();
+        chipEl.classList.remove('selected');
+        s1SelectedId = null;
+        showToast(`Kurang tepat! "${item.label}" bukan termasuk ranah itu. Coba perhatikan kembali!`, true);
+      }
+    }
+
+    /* ==========================================================================
+       5. STAGE 2: LABIRIN CAHAYA AMAL (MAZE 9x9 + 5 PERMATA CABANG IMAN)
+       ========================================================================== */
+    // 0 = Jalan, 1 = Dinding, 2 = Permata Iman, 3 = Kabut Sifat Tercela, 4 = Gerbang Tujuan
+    const BaseMazeMap = [
+      [0, 0, 1, 2, 0, 0, 1, 2, 0],
+      [1, 0, 1, 1, 1, 0, 1, 0, 0],
+      [2, 0, 0, 3, 0, 0, 0, 0, 1],
+      [0, 1, 0, 1, 1, 1, 1, 0, 0],
+      [0, 0, 0, 0, 2, 0, 3, 0, 0],
+      [1, 1, 1, 0, 1, 1, 0, 1, 0],
+      [2, 0, 3, 0, 0, 0, 0, 1, 0],
+      [0, 1, 1, 1, 0, 1, 0, 0, 0],
+      [0, 0, 0, 0, 0, 1, 3, 0, 4]
+    ];
+
+    const GemDilemmas = [
+      {
+        gemName: 'Permata Kejujuran (Ash-Shidqu)',
+        situation: 'Kasir kantin sekolah salah mengembalikan uang kembalianmu berlebih Rp10.000 saat jam istirahat ramai.',
+        goodAction: 'Segera mengembalikan kelebihan uang kepada ibu kantin dengan sopan.',
+        badAction: 'Diam saja dan menganggapnya sebagai rezeki tambahan.',
+        wisdom: 'Kejujuran menjaga keberkahan rezeki dan menumbuhkan kepercayaan orang lain.'
+      },
+      {
+        gemName: 'Permata Rasa Malu (Al-Haya\')',
+        situation: 'Kamu berada sendirian di ruang kelas saat istirahat dan melihat ponsel teman tertinggal dalam keadaan layar menyala.',
+        goodAction: 'Menjaga pandangan, tidak membuka isinya, dan menitipkannya kepada guru piket atau ketua kelas.',
+        badAction: 'Membuka-buka pesan pribadi teman karena penasaran.',
+        wisdom: 'Rasa malu kepada Allah mencegah seseorang melanggar privasi dan hak sesama.'
+      },
+      {
+        gemName: 'Permata Kepedulian Sosial',
+        situation: 'Di koridor sekolah terdapat tumpahan air minum yang licin dan membahayakan siswa yang lewat.',
+        goodAction: 'Mengambil tisu/lap dan membantu membersihkannya atau memberi tanda peringatan.',
+        badAction: 'Melangkah melewatinya begitu saja karena merasa bukan dirimu yang menumpahkan.',
+        wisdom: 'Menyingkirkan gangguan dari jalan adalah salah satu cabang iman yang nyata.'
+      },
+      {
+        gemName: 'Permata Menjaga Lisan',
+        situation: 'Teman-teman di lingkaran tongkrongan mulai membicarakan kekurangan fisik salah satu adik kelas.',
+        goodAction: 'Mengalihkan pembicaraan ke topik positif dan mengingatkan dengan halus agar tidak ghibah.',
+        badAction: 'Ikut menimpali agar dianggap kompak dalam pergaulan.',
+        wisdom: 'Mukmin sejati adalah orang yang membuat orang lain selamat dari gangguan lisan dan tangannya.'
+      },
+      {
+        gemName: 'Permata Amanah (Tanggung Jawab)',
+        situation: 'Kamu ditunjuk menjadi koordinator perlengkapan acara Rohis/OSIS, namun temanmu mengajak bermain game saat jadwal persiapan.',
+        goodAction: 'Menyelesaikan tugas amanah perlengkapan terlebih dahulu sebelum beristirahat.',
+        badAction: 'Menunda pekerjaan hingga berantakan demi bermain game.',
+        wisdom: 'Menunaikan amanah adalah bukti kokohnya cabang iman dalam perbuatan.'
+      }
+    ];
+
+    let mazeGridData = [];
+    let playerPos = { x: 0, y: 0 };
+    let gemsCollected = 0;
+    let isMazeModalOpen = false;
+
+    function initStage2() {
+      mazeGridData = BaseMazeMap.map(row => [...row]);
+      playerPos = { x: 0, y: 0 };
+      gemsCollected = 0;
+      isMazeModalOpen = false;
+      document.getElementById('s2GemsCount').textContent = '0';
+      renderMaze();
+    }
+
+    function renderMaze() {
+      const gridEl = document.getElementById('mazeGrid');
+      gridEl.innerHTML = '';
+
+      for (let y = 0; y < 9; y++) {
+        for (let x = 0; x < 9; x++) {
+          const cell = document.createElement('div');
+          const val = mazeGridData[y][x];
+          cell.className = 'maze-cell ' + (val === 1 ? 'cell-wall' : val === 4 ? 'cell-goal' : 'cell-path');
+
+          if (playerPos.x === x && playerPos.y === y) {
+            const orb = document.createElement('div');
+            orb.className = 'player-orb';
+            orb.textContent = '🌟';
+            cell.appendChild(orb);
+          } else if (val === 2) {
+            cell.textContent = '💎';
+          } else if (val === 3) {
+            cell.textContent = '🌫️';
+          } else if (val === 4) {
+            cell.textContent = '🕌';
+          }
+
+          gridEl.appendChild(cell);
+        }
+      }
+    }
+
+    function movePlayer(dx, dy) {
+      if (GameState.currentStage !== 'screen-stage2' || isMazeModalOpen) return;
+
+      const nx = playerPos.x + dx;
+      const ny = playerPos.y + dy;
+
+      if (nx < 0 || nx >= 9 || ny < 0 || ny >= 9) return;
+      const targetVal = mazeGridData[ny][nx];
+
+      if (targetVal === 1) {
+        SoundFX.error();
+        return;
+      }
+
+      playerPos = { x: nx, y: ny };
+      SoundFX.click();
+
+      // Cek Kabut Sifat Tercela
+      if (targetVal === 3) {
+        SoundFX.error();
+        addScore(-10);
+        showToast('Terkena Kabut Riya\' & Malas (-10 poin)! Tetap waspada menjaga hati.', true);
+      }
+
+      // Cek Permata Cabang Iman
+      if (targetVal === 2) {
+        SoundFX.gem();
+        const dilemma = GemDilemmas[gemsCollected % GemDilemmas.length];
+        triggerGemDilemma(nx, ny, dilemma);
+      }
+
+      // Cek Gerbang Tujuan Akhir
+      if (targetVal === 4) {
+        if (gemsCollected < 5) {
+          showToast(`Kumpulkan semua 5 Permata Iman dahulu! (Baru terkumpul ${gemsCollected}/5)`, true);
+        } else {
+          SoundFX.success();
+          openModal({
+            icon: '🧭',
+            title: 'Stage 2 Selesai: Labirin Cahaya Tertaklukkan!',
+            body: 'Luar biasa! Kamu berhasil mengumpulkan 5 Permata Cabang Iman dan melewati ujian sikap nyata. Ranting dan daun Pohon Imanmu kini tumbuh rimbun!',
+            actions: [
+              {
+                label: '🌳 Lanjut ke Stage 3: Merawat Pohon Iman',
+                className: 'btn-primary',
+                onClick: () => {
+                  closeModal();
+                  initStage3();
+                  showScreen('screen-stage3');
+                }
+              }
+            ]
+          });
+        }
+      }
+
+      renderMaze();
+    }
+
+    function triggerGemDilemma(gx, gy, dilemma) {
+      isMazeModalOpen = true;
+      const randomizeOrder = Math.random() > 0.5;
+      const btnGood = {
+        label: `✅ ${dilemma.goodAction}`,
+        className: 'btn-primary',
+        onClick: () => {
+          SoundFX.success();
+          mazeGridData[gy][gx] = 0;
+          gemsCollected++;
+          document.getElementById('s2GemsCount').textContent = gemsCollected;
+          addScore(40);
+          updateTreeGrowth(38 + (gemsCollected * 6.5), 5, 5, 6);
+          isMazeModalOpen = false;
+          closeModal();
+          renderMaze();
+          showToast(`Permata diraih! ${dilemma.wisdom}`);
+        }
+      };
+
+      const btnBad = {
+        label: `⚠️ ${dilemma.badAction}`,
+        className: 'btn-outline',
+        onClick: () => {
+          SoundFX.error();
+          isMazeModalOpen = false;
+          closeModal();
+          showToast('Pilihan kurang bijak! Permata belum terbuka, coba dekati lagi dengan sikap mukmin.', true);
+        }
+      };
+
+      openModal({
+        icon: '💎',
+        title: dilemma.gemName,
+        body: `<strong>Situasi Nyata:</strong><br>${dilemma.situation}<br><br><em>Pilih tindakan nyatamu untuk membuka permata ini:</em>`,
+        actions: randomizeOrder ? [btnGood, btnBad] : [btnBad, btnGood]
+      });
+    }
+
+    // Dukungan Keyboard WASD & Arrow Keys untuk Stage 2
+    document.addEventListener('keydown', (e) => {
+      if (GameState.currentStage !== 'screen-stage2') return;
+      if (['ArrowUp', 'w', 'W'].includes(e.key)) { e.preventDefault(); movePlayer(0, -1); }
+      if (['ArrowDown', 's', 'S'].includes(e.key)) { e.preventDefault(); movePlayer(0, 1); }
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) { e.preventDefault(); movePlayer(-1, 0); }
+      if (['ArrowRight', 'd', 'D'].includes(e.key)) { e.preventDefault(); movePlayer(1, 0); }
+    });
+
+    /* ==========================================================================
+       6. STAGE 3: SIMULASI MERAWAT POHON IMAN (4 STUDI KASUS REMAJA)
+       ========================================================================== */
+    const Stage3Scenarios = [
+      {
+        tag: 'Skenario 1 • Integritas & Kejujuran',
+        story: 'Saat ulangan harian Pendidikan Agama Islam, teman sebangkumu menyodorkan secarik kertas berisi jawaban dan berbisik bahwa pengawas sedang lengah. Kamu sendiri ragu pada dua nomor terakhir.',
+        choices: [
+          {
+            label: 'Menolak dengan santun, tetap mengerjakan semampunya dengan jujur, dan bertawakal atas hasilnya.',
+            impact: { q: 12, l: 6, a: 10, pts: 60 },
+            feedback: 'Tepat sekali! Kejujuran menguatkan akar (Hati) dan ranting (Amal). Allah mencintai hamba yang jujur meski dalam situasi sulit.'
+          },
+          {
+            label: 'Menerima kertas tersebut diam-diam agar nilai rapor tetap tinggi.',
+            impact: { q: -10, l: -5, a: -10, pts: 10 },
+            feedback: 'Menyontek melukai akar kejujuran iman. Nilai tinggi tanpa kejujuran justru melemahkan keberkahan ilmu.'
+          }
+        ]
+      },
+      {
+        tag: 'Skenario 2 • Tabayyun di Media Sosial',
+        story: 'Di grup chat kelas beredar tangkapan layar yang menuduh salah satu pengurus OSIS menggelapkan dana kegiatan, disertai ajakan untuk memboikotnya sebelum ada klarifikasi.',
+        choices: [
+          {
+            label: 'Menahan diri dari meneruskan pesan, mengajak teman melakukan tabayyun (cek fakta) kepada pembina OSIS.',
+            impact: { q: 8, l: 15, a: 8, pts: 60 },
+            feedback: 'Luar biasa! Tabayyun dan menahan lisan/jempol dari fitnah menjaga batang Pohon Imanmu tetap kokoh dan menyejukkan.'
+          },
+          {
+            label: 'Langsung meneruskan ke grup lain sambil berkomentar pedas agar terlihat peduli.',
+            impact: { q: -5, l: -12, a: -8, pts: 10 },
+            feedback: 'Menyebarkan berita tanpa tabayyun termasuk cabang sifat tercela yang merusak batang lisan.'
+          }
+        ]
+      },
+      {
+        tag: 'Skenario 3 • Empati & Tolong-Menolong',
+        story: 'Sepulang sekolah hujan turun cukup deras. Kamu melihat teman sekelasmu yang sepedanya kempes dan tidak membawa jas hujan kebingungan di gerbang sekolah.',
+        choices: [
+          {
+            label: 'Menghampirinya, menawarkan payung/tumpangan bersama, atau membantu mendorong sepeda hingga bengkel terdekat.',
+            impact: { q: 8, l: 6, a: 16, pts: 60 },
+            feedback: 'MasyaAllah! Amal nyata membantu saudara yang kesulitan menumbuhkan bunga dan buah cahaya pada Pohon Imanmu.'
+          },
+          {
+            label: 'Segera pulang tanpa menyapa karena ingin cepat sampai rumah.',
+            impact: { q: -4, l: -4, a: -10, pts: 15 },
+            feedback: 'Kepekaan sosial adalah wujud nyata keimanan. Jangan lewatkan peluang menanam kebaikan kecil.'
+          }
+        ]
+      },
+      {
+        tag: 'Skenario 4 • Istiqamah Ibadah di Tengah Kesibukan',
+        story: 'Kamu sedang asyik berlatih turnamen e-sport atau mengerjakan tugas kelompok bersama teman-teman hingga terdengar azan Ashar berkumandang.',
+        choices: [
+          {
+            label: 'Mengajak teman-teman menjeda aktivitas sejenak untuk menunaikan shalat Ashar berjamaah tepat waktu.',
+            impact: { q: 12, l: 10, a: 14, pts: 70 },
+            feedback: 'Sempurna! Menjaga shalat tepat waktu dan mengajak teman dalam kebaikan menyempurnakan seluruh dimensi Pohon Imanmu!'
+          },
+          {
+            label: 'Menunda shalat hingga menjelang Maghrib karena tanggung sedang seru.',
+            impact: { q: -8, l: -4, a: -10, pts: 15 },
+            feedback: 'Menunda shalat tanpa uzur mengurangi kualitas cabang amal. Semoga ke depan semakin istiqamah!'
+          }
+        ]
+      }
+    ];
+
+    let s3Index = 0;
+
+    function initStage3() {
+      s3Index = 0;
+      renderStage3Scenario();
+    }
+
+    function renderStage3Scenario() {
+      const sc = Stage3Scenarios[s3Index];
+      document.getElementById('s3StepText').textContent = `${s3Index + 1}`;
+      document.getElementById('s3CategoryTag').textContent = sc.tag;
+      document.getElementById('s3StoryText').textContent = sc.story;
+
+      const container = document.getElementById('s3ChoicesContainer');
+      container.innerHTML = '';
+
+      sc.choices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'action-choice-btn';
+        btn.innerHTML = `
+          <div class="choice-badge">${idx === 0 ? '🌿' : '🍂'}</div>
+          <div style="font-size:0.95rem; font-weight:700; color:var(--text-dark); line-height:1.45;">
+            ${choice.label}
+          </div>
+        `;
+        btn.onclick = () => handleStage3Choice(choice);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleStage3Choice(choice) {
+      if (choice.impact.pts >= 50) {
+        SoundFX.success();
+      } else {
+        SoundFX.error();
+      }
+
+      addScore(choice.impact.pts);
+      const nextProgress = 70 + ((s3Index + 1) * 7.5);
+      updateTreeGrowth(nextProgress, choice.impact.q, choice.impact.l, choice.impact.a);
+
+      openModal({
+        icon: choice.impact.pts >= 50 ? '🌸' : '🍂',
+        title: choice.impact.pts >= 50 ? 'Pohon Iman Semakin Subur!' : 'Refleksi Pertumbuhan Iman',
+        body: choice.feedback,
+        actions: [
+          {
+            label: s3Index < Stage3Scenarios.length - 1 ? 'Lanjut ke Skenario Berikutnya ➡️' : '🏆 Lihat Pohon Iman & Hasil Akhir',
+            className: 'btn-primary',
+            onClick: () => {
+              closeModal();
+              s3Index++;
+              if (s3Index < Stage3Scenarios.length) {
+                renderStage3Scenario();
+              } else {
+                finishGame();
+              }
+            }
+          }
+        ]
+      });
+    }
+
+    /* ==========================================================================
+       7. PENYELESAIAN PERMAINAN, MODAL KONTROL & RESET
+       ========================================================================== */
+    function finishGame() {
+      updateTreeGrowth(100, 10, 10, 10);
+      SoundFX.victory();
+
+      document.getElementById('finalScoreDisplay').textContent = GameState.score;
+
+      let badge = 'Penjaga Cahaya Iman';
+      let summary = 'Selamat! Kamu telah merawat akar hati, batang lisan, dan ranting perbuatan sehingga Pohon Imanmu tumbuh subur dan berbuah cahaya kebaikan.';
+      if (GameState.score >= 700) {
+        badge = 'Duta Syu\'abul Iman Teladan';
+      } else if (GameState.score >= 550) {
+        badge = 'Penjaga Cahaya Iman';
+      } else {
+        badge = 'Penumbuh Benih Kebaikan';
+      }
+
+      document.getElementById('finalBadgeText').textContent = badge;
+      document.getElementById('victoryTitle').textContent = badge;
+      document.getElementById('victorySummary').textContent = summary;
+
+      showScreen('screen-victory');
+    }
+
+    function startGame() {
+      SoundFX.init();
+      SoundFX.click();
+      initStage1();
+      showScreen('screen-stage1');
+    }
+
+    function resetFullGame() {
+      SoundFX.click();
+      GameState.score = 0;
+      GameState.qalbuHealth = 25;
+      GameState.lisanHealth = 25;
+      GameState.arkanHealth = 25;
+      document.getElementById('liveScore').textContent = '0';
+      updateTreeGrowth(0, 0, 0, 0);
+      closeModal();
+      showScreen('screen-home');
+    }
+
+    function openPauseModal() {
+      SoundFX.click();
+      openModal({
+        icon: '⏸️',
+        title: 'Permainan Dijeda',
+        body: 'Pilih tindakan yang ingin kamu lakukan. Progres pertumbuhan Pohon Iman tetap tersimpan selama kamu melanjutkan permainan.',
+        actions: [
+          {
+            label: '▶️ Lanjutkan Bermain',
+            className: 'btn-primary',
+            onClick: () => closeModal()
+          },
+          {
+            label: '📖 Baca Ringkasan Materi',
+            className: 'btn-gold',
+            onClick: () => {
+              closeModal();
+              showScreen('screen-materi');
+            }
+          },
+          {
+            label: '🔄 Reset & Ulangi dari Awal',
+            className: 'btn-outline',
+            onClick: () => resetFullGame()
+          }
+        ]
+      });
+    }
+
+    function openModal({ icon, title, body, actions }) {
+      document.getElementById('modalIcon').textContent = icon;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = body;
+
+      const actionsEl = document.getElementById('modalActions');
+      actionsEl.innerHTML = '';
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.className = act.className || 'btn-primary';
+        btn.textContent = act.label;
+        btn.onclick = act.onClick;
+        actionsEl.appendChild(btn);
+      });
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    // Inisialisasi konten materi pertama saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      selectMateriTab(0, document.querySelector('.tab-btn'));
+      updateTreeGrowth(0, 0, 0, 0);
+    });
+  </script>
+</body>
+</html>
